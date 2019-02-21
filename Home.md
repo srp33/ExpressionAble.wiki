@@ -41,6 +41,7 @@ Now you are ready to use ShapeShifter code and begin work on your file type!
 
 Begin by adding a new file to ShapeShifter/shapeshifter/files. The file name should be all lowercase and indicate the
 file type you are supporting.
+![File structure](https://github.com/srp33/ShapeShifter/blob/master/docs/filestructure.PNG?raw=true)
 For example, if I were creating a class for supporting the ARFF format, I would name my file arfffile.py.
 All ShapeShifter-supported file types are associated with a class that inherits from SSFile.
 Make sure the class you are building properly inherits from SSFile. For example, If I were writing a class to support the ARFF
@@ -169,6 +170,8 @@ Then, add an import statement that imports the class you wrote. Below is an exam
 ```python
 from shapeshifter.files.excelfile import ExcelFile
 ```
+Here is an image of what this file looks like:
+![Image of __init__.py](https://github.com/srp33/ShapeShifter/blob/master/docs/init.PNG?raw=true)
 
 ## Adding Necessary Tests
 In order to determine whether your file class properly works with ShapeShifter, it will need to pass tests
@@ -193,7 +196,9 @@ Now that you have the files created, they must be placed in the appropriate test
 In order for the test script to check your files for accuracy, you must add a small item to the file `RunTests.sh`
 Near the top of the file is a list declaration for `extensionsForReading` that lists all the file extensions for file types being 
 tested for reading.
-Add your file type's extension, in quotes, to the list. Now when the testing suite is run, it will include tests for reading
+Add your file type's extension, in quotes, to the list, as shown below. 
+![Adding extensions to test](https://github.com/srp33/ShapeShifter/blob/master/docs/tests.PNG?raw=true)
+Now when the testing suite is run, it will include tests for reading
 your file and its gzipped version.
 
 ### Tests for writing to files
