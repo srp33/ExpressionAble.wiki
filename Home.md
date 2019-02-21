@@ -136,7 +136,7 @@ Doing this may make it easier to avoid writing the default index to your file. W
 on your specific implementation, but it is worth considering.
 ## Connecting Your File Type to ShapeShifter
 In addition to implementing the class for you file type, you must hook your file type's class into ShapeShifter so it can use it.
-You need to add a clause to `SSFile.factory()`
+You need to add a clause to `SSFile.factory()`, a function found in `ShapeShifter/shapeshifter/files/ssfile.py`, 
 that will be used to construct an file object of your type. The `type` parameter is a string that corresponds to
 the name of your file type. If such a string is given, you should then return a file object of your type with the given `filePath` and `type`. 
 In order for this to work, you will also need to add an import statement in the factory method of the file SSFile.py. If I were adding support for a GCT file, my code would look like the example below.
@@ -173,7 +173,7 @@ Then, add an import statement that imports the class you wrote. Below is an exam
 ```python
 from shapeshifter.files.excelfile import ExcelFile
 ```
-Here is an image of what this file looks like:
+Here is an image of what `__init__.py` looks like:
 ![Image of __init__.py](https://github.com/srp33/ShapeShifter/blob/master/docs/init.PNG?raw=true)
 
 ## Adding Necessary Tests
