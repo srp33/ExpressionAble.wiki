@@ -200,7 +200,10 @@ In order for the test script to check your files for accuracy, you must add a sm
 Near the top of the file is a list declaration for `extensionsForReading` that lists all the file extensions for file types being 
 tested for reading.
 Add your file type's extension, in quotes, to the list, as shown below. 
+
 ![Adding extensions to test](https://github.com/srp33/ShapeShifter/blob/master/docs/tests.PNG?raw=true)
+
+
 Now when the testing suite is run, it will include tests for reading
 your file and its gzipped version.
 
@@ -214,7 +217,11 @@ Place this input file that you have created into the folder `Tests/OutputData/Wr
 In order for the test script to check your files for accuracy, 
 you must add a small item to the file RunTests.sh Near the top of the file is a list declaration 
 for `extensionsForWriting` that lists all the file extensions for file types being tested for writing. 
-Add your file type's extension, in quotes, to the list. Now when the testing suite is run, it will include tests for 
+Add your file type's extension, in quotes, to the list, as shown below.
+
+![Adding extensions to test](https://github.com/srp33/ShapeShifter/blob/master/docs/tests.PNG?raw=true) 
+
+Now when the testing suite is run, it will include tests for 
 writing to your file type.
 
 ### Running the automated tests
