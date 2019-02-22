@@ -225,10 +225,10 @@ Now when the testing suite is run, it will include tests for
 writing to your file type.
 
 ### Running the automated tests
-To run the suite of automated tests, enter the following command into the terminal:
+To run the suite of automated tests in a controlled environemnt, enter the following command into the terminal from the root of the ShapeShifter project:
 
 ```bash
-bash RunTests2.sh
+bash build_docker
 ```
 The script will alert you if tests fail and why they failed. Note that this testing suite is testing
 operations across ALL file types, and not just yours.
