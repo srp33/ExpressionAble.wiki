@@ -34,23 +34,29 @@ The next item to consider is the theme for the HTML files you will be generating
 ## Generating RST Documentation Files Based On Your Code
 Now comes the time for Sphinx to generate pages that will be used to create our HTML web pages. First, we need to decide what files of code we want to generate documentation for. Remember, even though you should document code for your own benefit, most of it is probably not intended for or is even accessible by the end user. Once we have decided which files to create documentation for, it is time to create all the .rst files that Sphinx will base its HTML documentation files off of. RST files are a simple type of markdown file that aren’t too difficult to edit or learn about. If you are interested in learning more about how to edit RST files, check out [this tutorial](https://pythonhosted.org/an_example_pypi_project/sphinx.html). For now though, we don’t need to worry about it.
 
-Here is the general format for the command to generate our rst files.
-sphinx-apidoc -o output_directory source_directory files_to_ignore
+### sphinx-apidoc Command
+Here is the general format for the command to generate our RST files:
 
-The output directory is wherever we want to put the RST files. In this example, it is fine to simply keep them in the docs/ folder with everything else, so for output_directory we can put “./” (which means current directory).
+`sphinx-apidoc -o output_directory source_directory [files_to_ignore]`
 
-The source directory is most likely where the root of our project’s source code is located. If you are currently in the docs/ directory, that might simply be up one level at “../”. Or, if you have all of your code in a subdirectory named source then for source_directory we can put “../source”.
+`output_directory` is wherever we want to put the generated RST files. In this example, it is fine to simply keep them in the `docs/` folder with everything else, so for `output_directory` we can put `./` (which means current directory).
 
-After we specify the output_directory and source_directory, we can specify what files or directories we want to ignore and not create documentation for. For example, if I had a folder named secret_code and a file named dont_look.py under source that I didn’t want to generate documentation for, I would simply list them after I list output_directory and source_directory. I can list as many as I want.
+`source_directory` is the root of where your source code is actually located. If you are currently in the `docs/` directory, that might simply be up one level at `../`. Or, if you have all of your code in a subdirectory named `source` then for `source_directory` we can put `../source`. For this tutorial, we will assume our code is located in the `../source` directory.
 
-Putting it all together, my command will look like this:
-sphinx-apidoc -o ./ ../source ../source/secret_code ../source/dont_look.py
+After we specify `output_directory` and `source_directory`, we can specify what files or directories we want to ignore and not create documentation for. For example, if I had a folder named `secret_code` and a file named `dont_look.py` under `../source/` that I didn’t want to generate documentation for, I would simply list them after I list `output_directory` and `source_directory`. I can list as many as I want, each separated by spaces.
 
-If you would like to do a dry run of the sphinx-apidoc command above to make sure that it is only creating pages for the files you want, you can add the -n flag to the command and it will tell you what would be created, but doesn’t actually do anything. This is useful for making sure you have the syntax right. That command would look like this:
-sphinx-apidoc -n -o ./ ../source ../source/secret_code ../source/dont_look.py
+Putting it all together, the command will look like this:
 
-Now you have all the RST files you need to make your HTML pages! One of the pages that was created is called index.rst, which will act as a home page for your documentation. Again, feel free to edit these as you like or just leave them as they are.
+`sphinx-apidoc -o ./ ../source ../source/secret_code ../source/dont_look.py`
 
+### Testing sphinx-apidoc
+If you would like to do a dry run of the `sphinx-apidoc` command above to make sure that it is only creating pages for the files you want, you can add the `-n` flag to the command and it will tell you what would be created, but doesn’t actually do anything. This is useful for making sure you have the syntax right. That command would look like this:
+
+`sphinx-apidoc -n -o ./ ../source ../source/secret_code ../source/dont_look.py`
+
+Once you feel confident you will generate documentation for the files you want, go ahead and run the command without the `-n` flag. Now you have all the RST files you need to make your HTML pages! One of the pages that was created is called index.rst, which will act as a home page for your documentation. Again, feel free to edit these as you like or just leave them as they are.
+
+### Creating HTML Pages From the RST Files
 The last step is to actually make the HTML pages. To do so, enter the command “make html” into the terminal inside your docs folder. If everything works, you will see a message that indicates where the HTML pages are located. Feel free to open them up in a web browser to see what they look like!
 
 Add and push all your new files to GitHub and we are ready to host your documentation!
