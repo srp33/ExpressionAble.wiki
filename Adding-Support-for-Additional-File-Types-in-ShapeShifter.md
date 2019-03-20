@@ -1,5 +1,4 @@
-# Adding Support for Additional File Types in ShapeShifter
-
+## Intro
 Currently, ShapeShifter supports working with files in the following formats: CSV, TSV, JSON, Excel, HDF5, Parquet, MsgPack, Stata, Pickle, HTML, SQLite, ARFF, Salmon, Kallisto, Jupyter notebook, RMarkdown, and GCT. This file explains what steps must be taken to expand ShapeShifter to work with other types of files.
 
 ## Getting Started
