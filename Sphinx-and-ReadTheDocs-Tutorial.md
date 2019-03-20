@@ -57,23 +57,39 @@ If you would like to do a dry run of the `sphinx-apidoc` command above to make s
 Once you feel confident you will generate documentation for the files you want, go ahead and run the command without the `-n` flag. Now you have all the RST files you need to make your HTML pages! One of the pages that was created is called index.rst, which will act as a home page for your documentation. Again, feel free to edit these as you like or just leave them as they are.
 
 ### Creating HTML Pages From the RST Files
-The last step is to actually make the HTML pages. To do so, enter the command “make html” into the terminal inside your docs folder. If everything works, you will see a message that indicates where the HTML pages are located. Feel free to open them up in a web browser to see what they look like!
+The last step is to actually make the HTML pages. To do so, enter the command `make html` into the terminal inside your `docs` folder. If everything works, you will see a message that indicates where the HTML pages are located. Feel free to open them up in a web browser to see what they look like!
 
 Add and push all your new files to GitHub and we are ready to host your documentation!
 
-HOSTING YOUR DOCUMENTATION ON READTHEDOCS.ORG
+## Hosting Your Documentation on ReadTheDocs.org
 
-Your documentation is nice and looks good, but it isn’t any use if it isn’t published for other people to see and reference. Readthedocs.org is a great, free platform to host your documentation that integrates easily with Sphinx.
+Your documentation is nice and looks good, but it isn’t any use if it isn’t published for other people to see and reference. [ReadTheDocs.org](readthedocs.org) is a great, free platform to host your documentation that integrates easily with Sphinx.
 
-Go to readthedocs.org (NOT readthedocs.com) and create a new account. I recommend signing in with GitHub to streamline the whole process.
+Go to [ReadTheDocs.org](readthedocs.org) (NOT readthedocs.com) and create a new account. I recommend signing in with GitHub to streamline the whole process.
 
-Once an account is made, select “My Projects” from the dropdown menu in the top right corner 
-
+Once an account is made, select “My Projects” from the dropdown menu in the top right corner: 
+![](https://github.com/srp33/ShapeShifter/blob/master/docs/dropdown.PNG)
 
 Select “Import a Project”
-Find your project from GitHub and import it. Now your documentation should build! There is one final step that may need to happen in order for your documentation to build correctly. In order for ReadTheDocs to build your documentation, it actually has to build your entire project first. So, we have to tell it what dependencies the project has so it can be built properly. If you are building a typical python project, and you have a setup.py file for installing your project, you can simply check the box that says “Install your project inside a virtualenv using setup.py install”. If you don’t have a setup.py file, you need to create a pip requirements file in your repository and provide the path to it, as shown below. 
 
-Making a requirements.txt file is very easy. Just list the dependencies you would need to install with pip, one on each line. If my project had dependencies on pandas and numpy, the contents of requirements.txt would read:
-pandas 
-numpy 
-You can also specify versions if you need to, just like you would when installing something via pip.
+Find your project from GitHub and import it. Now your documentation should build! 
+
+There is one final step that may need to happen in order for your documentation to build correctly. In order for ReadTheDocs to build your documentation, it actually has to build your entire project first. So, we have to tell it what dependencies the project has so it can be built properly. 
+
+Click on the "Admin" button, and go to "Advanced Settings":
+![](https://github.com/srp33/ShapeShifter/blob/master/docs/settings.PNG)
+
+If you are building a typical python project, and you have a `setup.py` file for installing your project, you can simply check the box that says “Install your project inside a virtualenv using setup.py install”. If you don’t have a setup.py file, you need to create a pip requirements file in your repository and provide the path to it.
+![](https://github.com/srp33/ShapeShifter/blob/master/docs/project_requirements.PNG)
+
+ 
+
+Making a pip requirements file, called `requirements.txt`, is very easy. Just list the dependencies you would need to install with pip, one on each line. If my project had dependencies on pandas and numpy, the contents of `requirements.txt` would read:
+`pandas 
+numpy`
+ 
+You can also specify versions if you need to, just like you would when installing something via pip. Make sure you save changes at the bottom of the Advanced Settings page.
+
+## Wrapping it up
+Congratulations! You have just published your documentation on ReadTheDocs. You can click on the green "View Docs" button to see what is actually being hosted. If you followed the tutorial, you will see that it's pretty simplistic. You can click on "Index" to view documentation for different functions. Now you have the option to go back and customize the RST files however you want to suit the needs of your project.
+
