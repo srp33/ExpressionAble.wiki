@@ -181,7 +181,7 @@ Here is an image of what `__init__.py` looks like:
 ## Adding new dependencies
 If you introduced any new dependencies or libraries to ShapeShifter (anything using an import statement), we need to add it to `ShapeShifter/setup.py`. Remember, just because it works on your machine doesn't mean it will work on everyone else's when installed! By adding dependencies to `setup.py`, it guarantees that the necessary dependency will be installed when ShapeShifter is. When you open `setup.py`, it will look like this:
 
-~[setup.py](https://github.com/srp33/ShapeShifter/blob/master/docs/setup.PNG)
+![setup.py](https://github.com/srp33/ShapeShifter/blob/master/docs/setup.PNG)
 
 On the line that says "install_requires" there is a list of comma-separated strings, each of which is the name of a dependency that ShapeShifter needs. To add your dependency, simply add an entry to the list in quotes with the name of the library.
 
