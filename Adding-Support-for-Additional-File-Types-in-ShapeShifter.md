@@ -34,7 +34,7 @@ type you will be implementing:
 ```bash
 git checkout -b new-branch-name
 ```
-###Important note on working on multiple file types
+### Important note on working on multiple file types
 If you are going to work on supporting multiple file types, _always_ keep them in separate branches! If you finish working on one file type, make a new branch off of master before starting on another. This makes it much easier to merge your work with the base master branch later.
 
 Now you are ready to use ShapeShifter code and begin work on your file type!
