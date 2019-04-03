@@ -1,5 +1,5 @@
 ## Intro
-Currently, ShapeShifter supports working with files in the following formats: CSV, TSV, JSON, Excel, HDF5, Parquet, MsgPack, Stata, Pickle, HTML, SQLite, ARFF, Salmon, Kallisto, Jupyter notebook, RMarkdown, and GCT. This file explains what steps must be taken to expand ShapeShifter to work with other types of files.
+Currently, ShapeShifter supports working with files in the following formats: CSV, TSV, JSON, Excel, HDF5, Parquet, MsgPack, Stata, Pickle, HTML, SQLite, ARFF, Salmon, Kallisto, Jupyter notebook, RMarkdown, and GCT. This page explains what steps must be taken to expand ShapeShifter to work with other types of files.
 
 ## Getting Started
 If you are unfamiliar with object-oriented programming, classes, and inheritance in python, your time would be well spent
