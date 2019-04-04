@@ -179,7 +179,7 @@ Here is an image of what `__init__.py` looks like:
 ![Image of __init__.py](https://github.com/srp33/ShapeShifter/blob/master/docs/init.PNG?raw=true)
 
 ## Adding new dependencies
-If you introduced any new dependencies or libraries to ShapeShifter (anything using an import statement), we need to add it to `ShapeShifter/setup.py`. Remember, just because it works on your machine doesn't mean it will work on everyone else's when installed! By adding dependencies to `setup.py`, it guarantees that the necessary dependency will be installed when ShapeShifter is. When you open `setup.py`, it will look like this:
+If you introduced any new dependencies or libraries to ShapeShifter (anything using an import statement that you had to install first), we need to add it to `ShapeShifter/setup.py`. Remember, just because it works on your machine doesn't mean it will work on everyone else's when installed! By adding dependencies to `setup.py`, it guarantees that the necessary dependency will be installed when ShapeShifter is. When you open `setup.py`, it will look like this:
 
 ![setup.py](https://github.com/srp33/ShapeShifter/blob/master/docs/setup.PNG)
 
