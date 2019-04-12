@@ -60,17 +60,17 @@ If I were implementing support for reading in a file of my chosen type to Expres
 override and implement this function:
 
 ```python
-def read_input_to_pandas(self, columnList=[], indexCol="Sample")
+def read_input_to_pandas(self, columnList=[], indexCol=None)
 ```
 If I were implementing support for writing/exporting data to a file of my chosen type from ExpressionAble, I would
 at a minimum override and implement this function:
 ```python
-def write_to_file(self, df, gzipResults=False, includeIndex=False, null='NA', indexCol="Sample", transpose=False)
+def write_to_file(self, df, gzipResults=False, includeIndex=False, null='NA', indexCol="None", transpose=False)
 ```
 
 ## Function Details
 ```python
-def read_input_to_pandas(self, columnList=[], indexCol="Sample")
+def read_input_to_pandas(self, columnList=[], indexCol=None)
 ```
 This function must provide means for reading your desired file type stored at the location `self.filePath` into a Pandas data frame. 
 This function must return a Pandas data frame that contains the information stored in the file. If passed a list of desired columns `columnList`, this function should return a Pandas data frame containing the data on your file only for the selected columns.
@@ -83,7 +83,7 @@ and puts it in a Pandas data frame, the code might look like the example below. 
 with a function or some code that reads your file into a Pandas data frame:
 
 ```python
-    def read_input_to_pandas(self, columnList=[], indexCol="Sample"):
+    def read_input_to_pandas(self, columnList=[], indexCol=None):
         if self.isGzipped:
             tempFile = super()._gunzip_to_temp_file()
             #read the unzipped tempfile into a dataframe using YOUR function
@@ -111,7 +111,7 @@ If I were writing to a GCT file, the code for this function might look like the 
 replace `toGCT()` with a function or code you wrote that writes your data frame to your file type:
 ```python
 import tempfile
-    def write_to_file(self, df, gzipResults=False, includeIndex=False, null='NA', indexCol="Sample", transpose=False):
+    def write_to_file(self, df, gzipResults=False, includeIndex=False, null='NA', indexCol=None, transpose=False):
         if gzipResults:
             tempFile = tempfile.NamedTemporaryFile(delete=False)
             toGCT(df, tempFile.name)
