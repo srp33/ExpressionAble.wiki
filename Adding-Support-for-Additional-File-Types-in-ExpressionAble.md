@@ -65,7 +65,7 @@ def read_input_to_pandas(self, columnList=[], indexCol=None)
 If I were implementing support for writing/exporting data to a file of my chosen type from ExpressionAble, I would
 at a minimum override and implement this function:
 ```python
-def write_to_file(self, df, gzipResults=False, includeIndex=False, null='NA', indexCol="None", transpose=False)
+def write_to_file(self, df, gzipResults=False, includeIndex=False, null='NA', indexCol=None, transpose=False)
 ```
 
 ## Function Details
@@ -121,7 +121,7 @@ import tempfile
             toGCT(df, self._remove_gz(self.filePath))
 ```
 `includeIndex` indicates whether or not the index column should be written to the file or not. Whether it should or not will depend on your own implementation and whether or not you
-want Pandas' default index stored in your file. `null` is an optional parameter which indicates how 'None' should be represented in your file.
+want Pandas' default index stored in your file. `null` is an optional parameter which indicates how `None` should be represented in your file.
 `indexCol` is the name of the column that should be the index in the data frame. `transpose` is a boolean indicating whether or not the 
 data frame had been previously transposed from its original state.
 
