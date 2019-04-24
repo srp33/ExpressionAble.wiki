@@ -8,7 +8,7 @@ and [these interactive exercises](https://www.learnpython.org/en/Classes_and_Obj
 Since you will need to implement your own classes that inherit from and use preexisting code, this README will make much more sense
 if you are comfortable with those principles.
 
-To get started, you will need to create your own fork of [the ExpressionAble repository](https://github.com/srp33/ExpressionAble).
+To get started, you will need to create your own fork of [the ExpressionAble repository](https://github.com/srp33/ExpressionAble). A fork will be your own personal copy of the ExpressionAble code that you will work on, and it remains independent of whatever happens in the original.
 Click on the "Fork" button as shown below:
 
 
@@ -25,10 +25,16 @@ git clone <URL>
 cd ExpressionAble
 
 ```
-Or, if you have previously cloned the ExpressionAble git repository, make sure it is up to date:
-```bash
-git pull origin master
+
+Now, we set up the master branch of your forked repository to track the original's master branch. This way, you can keep your master branch up to date if things change in the original. Do this with the following command:
 ```
+git remote add upstream https://github.com/srp33/ExpressionAble.git
+```
+Or, if you have previously done this, make sure your fork is up to date by pulling from the original's master branch:
+```bash
+git pull upstream master
+```
+Now that you have your own fork set up and up to date, you can create your own branch where you will work on your features. You should never need to work on the master branch. 
 Create a new branch on your copy of the git repository (see below). Replace `new-branch-name` with the name of the file
 type you will be implementing:
 ```bash
